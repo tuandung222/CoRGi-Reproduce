@@ -1,0 +1,10 @@
+Công việc đã làm (liên quan đến engineering)
+-	Update step cuối của pipeline. Bây giờ phase answer synthesis sẽ output gồm câu trả lời cuối cùng + toạ độ bằng chứng ảnh cho câu trả lời + lời giải thích cho câu trả lời và dựa trên vùng bằng chứng ảnh
+-	Update step đầu của pipeline (phase structured reasoning). Phase này ép model output ra json, trong đó có nhiều step suy luận, mỗi step có thêm trường thông tin need_vision (có xác thực bằng chứng ảnh hay không). Phase này có sử dụng kĩ thuật grammar-constrain decoding nhằm ép model ra json response theo đúng format cho trước.
+-	Update step ROI Extraction -> batch inference thay vì tuần tự như trước.
+-	Update prompt để yêu cầu model trả lời đúng ngôn ngữ người hỏi. Update model -> Qwen3-Vl-4B-Instruct
+-	Test trên 20 instance từ bộ dataset 5CD-AI/Viet-ShareGPT-4o-Puzzle-VQA , thiên về VQA giải đố với câu hỏi là tiếng Việt
+-	Đã test thử cho một số câu hỏi về toán, vật lý nhưng model chỉ trả lời và không cần đưa ra bằng chứng ảnh. Điều này cũng không lạ, do những câu hỏi này đôi khi để trả lời là dựa trên hoàn toàn vào đoạn text OCR, và tổng quan bức ảnh, chứ không cần dùng vùng ảnh con nào. 
+Công việc sắp tới
+-	Tìm kiếm một domain mà pipeline này thực sự hiệu quả
+-	Cải tiến tiếp pipeline này, thay thế khâu trích vùng ảnh con + mô tả vùng ảnh con bằng mô hình khác nhỏ hơn thay vì dùng VLM

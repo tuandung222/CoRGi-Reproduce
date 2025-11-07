@@ -1,0 +1,12 @@
+accelerate>=0.34
+transformers>=4.45
+pillow
+torch
+torchvision
+gradio>=4.44
+hydra-core
+antlr4-python3-runtime
+# spaces
+outlines>=0.1.10
+lm-format-enforcer>=0.10.6
+datasets>=2.18
